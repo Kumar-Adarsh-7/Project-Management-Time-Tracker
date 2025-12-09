@@ -1,0 +1,52 @@
+# 🚀 QUICK REFERENCE - LOGIN FIX
+
+## Problem
+❌ Admin login showing "Invalid username or password"
+
+## Solution
+✅ Fixed demo_data.sql with real password hashes
+
+## Steps to Apply (5 minutes)
+
+```
+1. Drop Database
+   mysql -u root -p
+   DROP DATABASE timetracker_db;
+   EXIT;
+
+2. Create Database
+   mysql -u root -p < src/main/resources/database_schema.sql
+
+3. Insert Demo Data (FIXED)
+   mysql -u root -p timetracker_db < src/main/resources/demo_data.sql
+
+4. Restart Tomcat
+   Stop and start Tomcat
+
+5. Test Login
+   URL: http://localhost:8080/demo1/
+   User: admin
+   Pass: admin123
+```
+
+## Working Credentials
+
+```
+admin / admin123 ✅
+pm_user / pm123 ✅
+team_user / team123 ✅
+john_dev / john123 ✅
+jane_dev / jane123 ✅
+```
+
+## Files Fixed
+- ✅ demo_data.sql (MAIN - use this)
+- ✅ demo_data_working.sql (BACKUP)
+- ✅ GeneratePasswordHashes.java (UTILITY)
+
+## Documents
+- LOGIN_FIX_GUIDE.md (Detailed)
+- LOGIN_CREDENTIAL_FIX_COMPLETE.md (Full)
+
+## Status: ✅ READY TO USE
+
